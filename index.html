@@ -712,6 +712,55 @@ footer { background:#192238; border-color:#34405b; }
     .route-origin { position:relative; white-space:nowrap; color:#e4ecff; }
 
 }
+
+/* Переливающаяся дорожка в шапке. */
+.nav-dot-trail {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 24px;
+    margin-inline: clamp(4px, 1.5vw, 22px);
+    pointer-events: none;
+}
+.nav-dot-trail__segment {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+}
+.nav-dot-trail__point {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #9dafff;
+    transform: translateY(var(--dot-y));
+    opacity: .46;
+    animation: nav-dot-trail-pulse 4.8s var(--dot-delay) ease-in-out infinite;
+}
+.header-badge { flex: 0 0 auto; }
+@keyframes nav-dot-trail-pulse {
+    0%, 25%, 100% { opacity: .4; box-shadow: none; }
+    6% { opacity: 1; background: #c6d9ff; box-shadow: 0 0 6px 1px #8f91ffbb; }
+    13% { opacity: .8; background: #b6aafb; box-shadow: 0 0 5px #8f91ff77; }
+}
+@media (max-width: 740px) {
+    .nav-dot-trail__segment:nth-child(n+3) { display: none; }
+}
+@media (max-width: 480px) {
+    .nav-dot-trail { margin-inline: 1px; }
+    .nav-dot-trail__segment:nth-child(n+2) { display: none; }
+    .nav-dot-trail__point { width: 2px; height: 2px; }
+}
+@media (max-width: 360px) {
+    .nav-dot-trail__segment { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .nav-dot-trail__point:nth-child(even) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-dot-trail__point { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -719,8 +768,53 @@ footer { background:#192238; border-color:#34405b; }
 <header>
     <div class="nav-container">
         <button class="logo-text" onclick="scrollToTop()">FIN<em>NAVIGATE</em></button>
+        <div class="nav-dot-trail" aria-hidden="true">
+            <span class="nav-dot-trail__segment">
+                <span class="nav-dot-trail__point" style="--dot-y:0px;--dot-delay:0.000s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:3.2px;--dot-delay:0.047s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:5.6px;--dot-delay:0.094s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:6.5px;--dot-delay:0.141s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:5.6px;--dot-delay:0.188s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:3.2px;--dot-delay:0.235s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:0px;--dot-delay:0.282s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-3.2px;--dot-delay:0.329s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-5.6px;--dot-delay:0.376s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-6.5px;--dot-delay:0.423s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-5.6px;--dot-delay:0.470s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-3.3px;--dot-delay:0.517s"></span>
+            </span>
+            <span class="nav-dot-trail__segment">
+                <span class="nav-dot-trail__point" style="--dot-y:0px;--dot-delay:0.564s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:3.2px;--dot-delay:0.611s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:5.6px;--dot-delay:0.658s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:6.5px;--dot-delay:0.705s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:5.6px;--dot-delay:0.752s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:3.2px;--dot-delay:0.799s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:0px;--dot-delay:0.846s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-3.2px;--dot-delay:0.893s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-5.6px;--dot-delay:0.940s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-6.5px;--dot-delay:0.987s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-5.6px;--dot-delay:1.034s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-3.3px;--dot-delay:1.081s"></span>
+            </span>
+            <span class="nav-dot-trail__segment">
+                <span class="nav-dot-trail__point" style="--dot-y:0px;--dot-delay:1.128s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:3.2px;--dot-delay:1.175s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:5.6px;--dot-delay:1.222s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:6.5px;--dot-delay:1.269s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:5.6px;--dot-delay:1.316s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:3.2px;--dot-delay:1.363s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:0px;--dot-delay:1.410s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-3.2px;--dot-delay:1.457s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-5.6px;--dot-delay:1.504s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-6.5px;--dot-delay:1.551s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-5.6px;--dot-delay:1.598s"></span>
+                <span class="nav-dot-trail__point" style="--dot-y:-3.3px;--dot-delay:1.645s"></span>
+            </span>
+        </div>
         <div class="header-badge">
-            <span class="badge-dot"></span> <time id="catalog-updated" datetime="2026-12-07">Обновлено 7 декабря</time></div>
+            <span class="badge-dot" aria-hidden="true"></span> <span>Обновлено сегодня</span>
+        </div>
     </div>
 </header>
 
@@ -918,9 +1012,6 @@ footer { background:#192238; border-color:#34405b; }
         track.innerHTML = html + html; // дублируем для бесшовной прокрутки
     }
     buildTicker();
-    const updateLabel = document.getElementById('catalog-updated');
-    const moscowDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'}).format(new Date());
-    if (updateLabel && moscowDate === updateLabel.dateTime) updateLabel.textContent = 'Обновлено сегодня';
 
     function openTab(evt, tabName) {
         TAB_ORDER.forEach(id => {
